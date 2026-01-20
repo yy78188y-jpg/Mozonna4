@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>حساب الموزونة</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #f4f4f4;
+  padding: 50px;
+}
+h1 {
+  font-size: 48px;
+}
+.beta {
+  color: gray;
+  margin-bottom: 30px;
+}
+.box {
+  background: white;
+  padding: 30px;
+  max-width: 400px;
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  font-size: 16px;
+}
+button {
+  padding: 12px 30px;
+  font-size: 18px;
+  margin-top: 15px;
+  cursor: pointer;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+#result {
+  margin-top: 25px;
+  font-size: 22px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>حساب الموزونة</h1>
+<div class="beta">⚠️ إصدار تجريبي فقط</div>
+
+<div class="box">
+  <input id="high" type="number" placeholder="الثانوية (30%)">
+  <input id="qodrat" type="number" placeholder="القدرات (30%)">
+  <input id="tah" type="number" placeholder="التحصيلي (40%)">
+  <br>
+  <button id="calcBtn">احسب الموزونة</button>
+  <div id="result"></div>
+</div>
+
+<script>
+document.getElementById("calcBtn").addEventListener("click", function() {
+    const h = parseFloat(document.getElementById("high").value);
+    const q = parseFloat(document.getElementById("qodrat").value);
+    const t = parseFloat(document.getElementById("tah").value);
+
+    if (isNaN(h)  isNaN(q)  isNaN(t)) {
+        document.getElementById("result").innerHTML = "🚨 أدخل جميع الدرجات";
+        return;
+    }
+
+    const total = (h*0.3 + q*0.3 + t*0.4).toFixed(2);
+    let msg="", color="";
+    if(total<75){ msg="شد حيلك وحاول ترفع درجاتك 🔴"; color="red";}
+    else if(total<85){ msg="ممتاز 🟠"; color="orange";}
+    else if(total<90){ msg="ممتاز يا بطل 🟢"; color="green";}
+    else{ msg="ممتاز، وفقك الله وسدد خطاك 🌟"; color="darkgreen";}
+
+    document.getElementById("result").innerHTML =
+      <div style="font-size:24px;color:${color}">موزونتك: ${total}</div>
+       <div style="font-size:20px">${msg}</div>;
+});
+</script>
+
+</body>
+</html>
